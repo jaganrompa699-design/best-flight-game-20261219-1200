@@ -137,7 +137,7 @@ function frame(now) {
   handleActions();
 
   if (!shotName) state.clock += dt;
-  if (state.mode === 'flying' && !state.paused && !shotName) {
+  if (state.mode === 'flying' && !state.paused && !state.ended && !shotName) {
     const events = [];
     const wind = state.mission.sortie.wind;
     const result = stepFlight(state.plane, input.read(), dt, wind, events);

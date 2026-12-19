@@ -25,7 +25,7 @@ export function forwardVector(p) {
 export function newMission(sortieIndex) {
   const sortie = SORTIES[sortieIndex];
   const legs = [];
-  legs.push({ kind: 'takeoff', label: 'Take off on runway 36 — full throttle (W), ease back at 70 kt' });
+  legs.push({ kind: 'takeoff', label: 'Take off runway 36 — W, ease back at 70 kt' });
   for (const r of sortie.rings) legs.push({ kind: 'ring', ...r, label: 'Thread the glowing mail ring' });
   if (sortie.drop) legs.push({ kind: 'drop', ...sortie.drop, label: 'Drop the crate (Space) on the cross' });
   for (const r of sortie.ringsAfter || []) legs.push({ kind: 'ring', ...r, label: 'Thread the glowing mail ring' });
@@ -160,7 +160,7 @@ export function stepMission(m, p, dt, events) {
     m.failed = p.y <= groundAt(p.x, p.z) + 3 ? 'The Kestrel is down. The coast keeps her.' : 'Too much damage — the sortie is over.';
     events.push({ type: 'failed' });
   }
-  if (p.fuel <= 0 && p.onGround && p.speed < 2 && leg.kind !== 'land') {
+  if (p.fuel <= 0 && p.onGround && p.speed < 2 && !m.finished) {
     m.failed = 'Out of fuel, short of home. The mail waits for tomorrow.';
     events.push({ type: 'failed' });
   }
