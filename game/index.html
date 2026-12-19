@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Saltwind Courier: fly mail rings, a harbour parachute drop and a dusk landing over the Ember Coast.">
+<title>Saltwind Courier — a flight game over the Ember Coast</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #10131f; overflow: hidden; }
+  #wrap { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(120% 120% at 50% 30%, #1b2138 0%, #0b0e18 70%); }
+  canvas#game { display: block; width: min(100vw, calc(100vh * 16 / 9)); height: min(100vh, calc(100vw * 9 / 16)); box-shadow: 0 24px 80px rgba(0,0,0,.55); background: #87b5d9; }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game" width="1280" height="720" aria-label="Saltwind Courier flight game"></canvas></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
